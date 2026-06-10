@@ -1,0 +1,164 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Student Task Manager</title>
+
+    <style>
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(120deg, #f6f9fc, #e9eff5);
+        padding: 30px;
+      }
+
+      h1 {
+        color: #2c3e50;
+        margin: 0;
+      }
+
+      .top-bar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 20px;
+      }
+
+      .add-btn {
+        background-color: #4caf50;
+        color: white;
+        padding: 10px 16px;
+        border-radius: 6px;
+        font-weight: bold;
+        text-decoration: none;
+      }
+
+      .add-btn:hover {
+        background-color: #43a047;
+      }
+
+      .stats {
+        background-color: white;
+        padding: 15px;
+        border-radius: 8px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        margin-bottom: 20px;
+        font-size: 15px;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        background-color: white;
+        border-radius: 8px;
+        overflow: hidden;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      }
+
+      th {
+        background-color: #2c3e50;
+        color: white;
+        padding: 14px;
+        font-size: 15px;
+      }
+
+      td {
+        padding: 12px;
+        text-align: center;
+        color: #333;
+      }
+
+      tr:nth-child(even) {
+        background-color: #f2f6fa;
+      }
+
+      .completed {
+        color: green;
+        font-weight: bold;
+      }
+
+      .pending {
+        color: orange;
+        font-weight: bold;
+      }
+
+      .action-btn {
+        padding: 6px 10px;
+        border-radius: 4px;
+        font-size: 13px;
+        text-decoration: none;
+        margin: 0 2px;
+        color: white;
+      }
+
+      .complete-btn {
+        background-color: #2196f3;
+      }
+
+      .delete-btn {
+        background-color: #e53935;
+      }
+
+      .complete-btn:hover {
+        background-color: #1e88e5;
+      }
+
+      .delete-btn:hover {
+        background-color: #d32f2f86;
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- TOP BAR -->
+    <div class="top-bar">
+      <h1>Student Task Manager</h1>
+      <a href="/add/" class="add-btn">+ Add New Task</a>
+    </div>
+
+    <!-- STATS -->
+    <div class="stats">
+      Total Tasks: {{ total_tasks }} | Completed: {{ completed_tasks }} |
+      Pending: {{ pending_tasks }}
+    </div>
+
+    <!-- TASK TABLE -->
+    <table>
+      <tr>
+        <th>Title</th>
+        <th>Subject</th>
+        <th>Due Date</th>
+        <th>Priority</th>
+        <th>Status</th>
+        <th>Action</th>
+      </tr>
+
+      {% for task in tasks %}
+      <tr>
+        <td>{{ task.title }}</td>
+        <td>{{ task.subject }}</td>
+        <td>{{ task.due_date }}</td>
+        <td>{{ task.priority }}</td>
+        <td>
+          {% if task.completed %}
+          <span class="completed">Completed</span>
+          {% else %}
+          <span class="pending">Pending</span>
+          {% endif %}
+        </td>
+        <td>
+          {% if not task.completed %}
+          <a href="/complete/{{ task.id }}/" class="action-btn complete-btn"
+            >Complete</a
+          >
+          {% endif %}
+          <a href="/edit/{{ task.id }}/" class="action-btn complete-btn"
+            >Edit</a
+          >
+          <a href="/delete/{{ task.id }}/" class="action-btn delete-btn"
+            >Delete</a
+          >
+        </td>
+      </tr>
+      {% endfor %}
+    </table>
+  </body>
+</html>

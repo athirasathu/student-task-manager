@@ -1,0 +1,139 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Edit Task</title>
+
+    <style>
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(120deg, #f6f9fc, #e9eff5);
+        padding: 40px;
+      }
+
+      .container {
+        max-width: 500px;
+        margin: auto;
+        background-color: white;
+        padding: 30px;
+        border-radius: 10px;
+        box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+      }
+
+      h2 {
+        text-align: center;
+        color: #2c3e50;
+        margin-bottom: 25px;
+      }
+
+      label {
+        font-weight: bold;
+      }
+
+      input,
+      select {
+        width: 100%;
+        padding: 10px;
+        margin: 8px 0 18px;
+        border-radius: 5px;
+        border: 1px solid #ccc;
+      }
+
+      .btn-group {
+        display: flex;
+        justify-content: space-between;
+      }
+
+      .update-btn {
+        background-color: #ff9800;
+        color: white;
+        padding: 10px 20px;
+        border-radius: 6px;
+        border: none;
+        font-weight: bold;
+        cursor: pointer;
+      }
+
+      .update-btn:hover {
+        background-color: #fb8c00;
+      }
+
+      .back-btn {
+        background-color: #2196f3;
+        color: white;
+        padding: 10px 20px;
+        border-radius: 6px;
+        text-decoration: none;
+        font-weight: bold;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="container">
+      <h2>Edit Task</h2>
+
+      <form method="POST">
+        {% csrf_token %}
+
+        <label>Title</label>
+        <input type="text" name="title" value="{{ task.title }}" required />
+
+        <label>Subject</label>
+        <input type="text" name="subject" value="{{ task.subject }}" required />
+
+        <label>Due Date</label>
+        <input
+          type="date"
+          name="due_date"
+          value="{{ task.due_date|date:'Y-m-d' }}"
+          required
+        />
+
+        <label>Priority</label>
+        <select name="priority" required>
+          <option
+            value="High"
+            {%
+            if
+            task.priority=""
+            ="High"
+            %}selected{%
+            endif
+            %}
+          >
+            High
+          </option>
+          <option
+            value="Medium"
+            {%
+            if
+            task.priority=""
+            ="Medium"
+            %}selected{%
+            endif
+            %}
+          >
+            Medium
+          </option>
+          <option
+            value="Low"
+            {%
+            if
+            task.priority=""
+            ="Low"
+            %}selected{%
+            endif
+            %}
+          >
+            Low
+          </option>
+        </select>
+
+        <div class="btn-group">
+          <button type="submit" class="update-btn">Update</button>
+          <a href="/" class="back-btn">Back</a>
+        </div>
+      </form>
+    </div>
+  </body>
+</html>

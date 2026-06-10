@@ -1,0 +1,110 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Add Task</title>
+
+    <style>
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(120deg, #f6f9fc, #e9eff5);
+        padding: 40px;
+      }
+
+      .container {
+        max-width: 500px;
+        margin: auto;
+        background-color: white;
+        padding: 30px;
+        border-radius: 10px;
+        box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+      }
+
+      h2 {
+        text-align: center;
+        color: #2c3e50;
+        margin-bottom: 25px;
+      }
+
+      label {
+        font-weight: bold;
+        color: #333;
+      }
+
+      input,
+      select {
+        width: 100%;
+        padding: 10px;
+        margin-top: 6px;
+        margin-bottom: 18px;
+        border-radius: 5px;
+        border: 1px solid #ccc;
+        font-size: 14px;
+      }
+
+      .btn-group {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 20px;
+      }
+
+      .submit-btn {
+        background-color: #4caf50;
+        color: white;
+        padding: 10px 20px;
+        border-radius: 6px;
+        border: none;
+        font-weight: bold;
+        cursor: pointer;
+      }
+
+      .submit-btn:hover {
+        background-color: #43a047;
+      }
+
+      .back-btn {
+        background-color: #2196f3;
+        color: white;
+        padding: 10px 20px;
+        border-radius: 6px;
+        text-decoration: none;
+        font-weight: bold;
+      }
+
+      .back-btn:hover {
+        background-color: #1e88e5;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="container">
+      <h2>Add New Task</h2>
+
+      <form method="POST">
+        {% csrf_token %}
+
+        <label>Title</label>
+        <input type="text" name="title" required />
+
+        <label>Subject</label>
+        <input type="text" name="subject" required />
+
+        <label>Due Date</label>
+        <input type="date" name="due_date" required />
+
+        <label>Priority</label>
+        <select name="priority" required>
+          <option value="">-- Select Priority --</option>
+          <option value="High">High</option>
+          <option value="Medium">Medium</option>
+          <option value="Low">Low</option>
+        </select>
+
+        <div class="btn-group">
+          <button type="submit" class="submit-btn">Add Task</button>
+          <a href="/" class="back-btn">Back</a>
+        </div>
+      </form>
+    </div>
+  </body>
+</html>
